@@ -39,10 +39,48 @@ const MESSAGES: Record<string, { tone: Tone; title: StaticMessageKey; detail: St
   },
 };
 
+function FacebookConnectNotice({ status, reason }: { status: string; reason: string | null }) {
+  const { t } = useI18n();
+  if (status === "connected")
+    return (
+      <Notice tone="success" title={t("Facebook Page connected")}>
+        <p>{t("Comments on its posts now trigger campaigns. Private replies go out through Messenger.")}</p>
+      </Notice>
+    );
+  if (status === "no_pages")
+    return (
+      <Notice tone="warning" title={t("No Facebook Page found")}>
+        <p>{t("Pick at least one Page you manage in the Facebook login dialog, and accept all requested permissions.")}</p>
+      </Notice>
+    );
+  if (status === "failed" || status === "misconfigured" || status === "denied" || status === "invalid")
+    return (
+      <Notice tone="error" title={t("Facebook Page connection failed")}>
+        {reason && <p className="font-mono text-xs break-words opacity-80">{reason}</p>}
+      </Notice>
+    );
+  const known = MESSAGES[status];
+  if (!known) return null;
+  return (
+    <Notice tone={known.tone} title={t(known.title)}>
+      <p>{t(known.detail)}</p>
+    </Notice>
+  );
+}
+
 export function InstagramConnectNotice() {
   const { t } = useI18n();
   const searchParams = useSearchParams();
   const status = searchParams.get("instagram");
+  const facebookStatus = searchParams.get("facebook");
+
+  if (facebookStatus)
+    return (
+      <FacebookConnectNotice
+        status={facebookStatus}
+        reason={searchParams.get("reason") ?? searchParams.get("missing")}
+      />
+    );
 
   if (!status) return null;
 
