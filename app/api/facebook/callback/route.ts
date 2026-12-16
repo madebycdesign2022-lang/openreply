@@ -50,12 +50,14 @@ export async function GET(request: NextRequest) {
   try {
     const redirectUri = `${baseUrl}/api/facebook/callback`;
     const shortLived = await exchangeFacebookCodeForUserToken(code, redirectUri);
+    const appId = getFacebookAppId();
+    const appSecret = requireEnv("FACEBOOK_APP_SECRET");
     const userToken = await getLongLivedFacebookUserToken(
       shortLived,
-      getFacebookAppId(),
-      requireEnv("FACEBOOK_APP_SECRET")
+      appId,
+      appSecret
     );
-    const pages = await getManagedFacebookPages(userToken);
+    const pages = await getManagedFacebookPages(userToken, { appId, appSecret });
     if (!pages.length) {
       return NextResponse.redirect(`${baseUrl}/settings?facebook=no_pages`);
     }
