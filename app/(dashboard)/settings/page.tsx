@@ -3,7 +3,7 @@
 import LanguageSwitcher from "@/components/language-switcher";
 import { useI18n } from "@/lib/i18n/provider";
 import { Suspense, useEffect, useState } from "react";
-import type { AccountOption } from "@/components/account-select";
+import { accountLabel, type AccountOption } from "@/components/account-select";
 import { ZernioConnection } from "@/components/zernio-connection";
 import { InstagramConnectNotice } from "@/components/instagram-connect-notice";
 
@@ -196,7 +196,7 @@ export default function SettingsPage() {
               >
                 <div>
                   <p className="text-sm font-semibold text-foreground">
-                    @{account.username}
+                    {accountLabel(account)}
                   </p>
                   <p className="mt-1 text-xs text-muted">
                     {account.provider === "ZERNIO" ? t("Connected via Zernio") : <>{t("Token expires")}{" "}
@@ -220,12 +220,18 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-border flex gap-3">
+        <div className="mt-6 pt-4 border-t border-border flex flex-wrap gap-3">
           <a
             href="/api/instagram/connect"
             className="px-4 py-2 rounded text-sm font-medium transition-colors bg-accent text-white hover:bg-accent-hover"
           >
             {t("Connect using your own Meta app")}
+          </a>
+          <a
+            href="/api/facebook/connect"
+            className="px-4 py-2 rounded text-sm font-medium transition-colors border border-border text-foreground hover:bg-surface"
+          >
+            {t("Connect a Facebook Page")}
           </a>
         </div>
       </section>

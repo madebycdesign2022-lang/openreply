@@ -468,5 +468,12 @@
   "{name} Campaign Report": "Отчёт по кампании «{name}»",
   "{type} post": "Пост {type}",
   "”": "»",
-  "← Campaigns": "← Кампании"
+  "← Campaigns": "← Кампании",
+  "Connect a Facebook Page": "Подключить страницу Facebook",
+  "Facebook Page": "Страница Facebook",
+  "Facebook Page connected": "Страница Facebook подключена",
+  "Comments on its posts now trigger campaigns. Private replies go out through Messenger.": "Комментарии к записям теперь запускают кампании. Личные ответы отправляются через Messenger.",
+  "Facebook Page connection failed": "Не удалось подключить страницу Facebook",
+  "No Facebook Page found": "Страница Facebook не найдена",
+  "Pick at least one Page you manage in the Facebook login dialog, and accept all requested permissions.": "Выберите хотя бы одну страницу, которой вы управляете, в окне входа Facebook и примите все запрошенные разрешения."
 }
