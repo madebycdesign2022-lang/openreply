@@ -55,9 +55,10 @@ describe("Instagram provider boundary", () => {
     });
   });
   it.each([
-    ["INSTAGRAM", false],
-    ["UNIFIED", true],
-  ] as const)("carries a %s account's login into its Meta context", async (metaLogin, unifiedLogin) => {
+    ["INSTAGRAM", false, false],
+    ["UNIFIED", true, false],
+    ["FACEBOOK_PAGE", true, true],
+  ] as const)("carries a %s account's login into its Meta context", async (metaLogin, unifiedLogin, facebookPage) => {
     expect(
       await createInstagramContext({
         provider: "META",
@@ -72,6 +73,7 @@ describe("Instagram provider boundary", () => {
       accessToken: "decrypted:token",
       instagramId: "ig1",
       unifiedLogin,
+      facebookPage,
     });
   });
   it("sends postback private replies using Zernio button contracts", async () => {
