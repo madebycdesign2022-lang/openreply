@@ -427,6 +427,10 @@ enum InstagramProvider {
 enum MetaLogin {
   INSTAGRAM
   UNIFIED
+  /// A Facebook Page connected through Facebook Login. instagramId holds the
+  /// Page ID and accessToken the Page access token; comments arrive on the
+  /// Page `feed` webhook and DMs go out through the Messenger Send API.
+  FACEBOOK_PAGE
 }
 
 model ZernioConnection {
