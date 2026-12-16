@@ -1199,7 +1199,8 @@ export async function getLongLivedFacebookUserToken(
 
 /** The Pages a Facebook user manages, each with its own Page access token. */
 export async function getManagedFacebookPages(
-  userAccessToken: string
+  userAccessToken: string,
+  appCredentials?: { appId: string; appSecret: string }
 ): Promise<FacebookPage[]> {
   const pages: FacebookPage[] = [];
   const first = new URL(`${facebookGraphBase()}/me/accounts`);
@@ -1217,7 +1218,49 @@ export async function getManagedFacebookPages(
     pages.push(...(page.data ?? []));
     nextUrl = page.paging?.next ?? null;
   }
-  return pages.filter((p) => p.access_token);
+  const withTokens = pages.filter((p) => p.access_token);
+  if (withTokens.length || !appCredentials) return withTokens;
+  return getGrantedFacebookPages(userAccessToken, appCredentials);
+}
+
+/**
+ * Pages owned by a business portfolio are often missing from /me/accounts.
+ * Read the Page IDs the person granted in the login dialog from the token's
+ * granular scopes, then read each Page's token directly.
+ */
+async function getGrantedFacebookPages(
+  userAccessToken: string,
+  appCredentials: { appId: string; appSecret: string }
+): Promise<FacebookPage[]> {
+  const debug = new URL(`${facebookGraphBase()}/debug_token`);
+  debug.searchParams.set("input_token", userAccessToken);
+  debug.searchParams.set(
+    "access_token",
+    `${appCredentials.appId}|${appCredentials.appSecret}`
+  );
+  const info = await handleResponse<{
+    data?: { granular_scopes?: { scope: string; target_ids?: string[] }[] };
+  }>(await fetch(debug.toString()));
+
+  const pageIds = new Set<string>();
+  for (const grant of info.data?.granular_scopes ?? []) {
+    if (!grant.scope.startsWith("pages_")) continue;
+    for (const id of grant.target_ids ?? []) pageIds.add(id);
+  }
+
+  const pages: FacebookPage[] = [];
+  for (const id of pageIds) {
+    const url = new URL(`${facebookGraphBase()}/${id}`);
+    url.searchParams.set("fields", "id,name,access_token,tasks");
+    url.searchParams.set("access_token", userAccessToken);
+    try {
+      const page = await handleResponse<FacebookPage>(await fetch(url.toString()));
+      if (page.access_token) pages.push(page);
+    } catch (error) {
+      console.warn("[Facebook Pages] Could not read granted Page", id, error);
+    }
+  }
+  return pages;
 }
 
 /**
