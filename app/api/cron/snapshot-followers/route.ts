@@ -27,6 +27,8 @@ export async function GET(request: NextRequest) {
 
   const accounts = await prisma.instagramAccount.findMany({
     where: {
+      // Facebook Pages have no Instagram follower insights.
+      metaLogin: { not: "FACEBOOK_PAGE" },
       OR: [
         { provider: "META", accessToken: { not: "" } },
         { provider: "ZERNIO", zernioAccountId: { not: null } },
