@@ -1251,7 +1251,7 @@ async function getGrantedFacebookPages(
   const pages: FacebookPage[] = [];
   for (const id of pageIds) {
     const url = new URL(`${facebookGraphBase()}/${id}`);
-    url.searchParams.set("fields", "id,name,access_token,tasks");
+    url.searchParams.set("fields", "id,name,access_token");
     url.searchParams.set("access_token", userAccessToken);
     try {
       const page = await handleResponse<FacebookPage>(await fetch(url.toString()));
