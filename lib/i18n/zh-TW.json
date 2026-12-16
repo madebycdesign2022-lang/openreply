@@ -468,5 +468,12 @@
   "{name} Campaign Report": "{name} 活動報表",
   "{type} post": "{type} 貼文",
   "”": "」",
-  "← Campaigns": "← 返回活動列表"
+  "← Campaigns": "← 返回活動列表",
+  "Connect a Facebook Page": "連接 Facebook 粉專",
+  "Facebook Page": "Facebook 粉專",
+  "Facebook Page connected": "Facebook 粉專已連接",
+  "Comments on its posts now trigger campaigns. Private replies go out through Messenger.": "粉專貼文的留言現在會觸發活動，私訊會透過 Messenger 發送。",
+  "Facebook Page connection failed": "Facebook 粉專連接失敗",
+  "No Facebook Page found": "找不到 Facebook 粉專",
+  "Pick at least one Page you manage in the Facebook login dialog, and accept all requested permissions.": "請在 Facebook 登入視窗中選擇至少一個你管理的粉專，並接受所有要求的權限。"
 }

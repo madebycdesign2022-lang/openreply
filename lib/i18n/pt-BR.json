@@ -468,5 +468,12 @@
   "{name} Campaign Report": "Relatório da campanha {name}",
   "{type} post": "Publicação {type}",
   "”": "”",
-  "← Campaigns": "← Campanhas"
+  "← Campaigns": "← Campanhas",
+  "Connect a Facebook Page": "Conectar uma página do Facebook",
+  "Facebook Page": "Página do Facebook",
+  "Facebook Page connected": "Página do Facebook conectada",
+  "Comments on its posts now trigger campaigns. Private replies go out through Messenger.": "Comentários nas publicações agora acionam campanhas. As respostas privadas são enviadas pelo Messenger.",
+  "Facebook Page connection failed": "Falha ao conectar a página do Facebook",
+  "No Facebook Page found": "Nenhuma página do Facebook encontrada",
+  "Pick at least one Page you manage in the Facebook login dialog, and accept all requested permissions.": "Escolha pelo menos uma página que você gerencia na janela de login do Facebook e aceite todas as permissões solicitadas."
 }
