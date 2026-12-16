@@ -8,6 +8,9 @@ export type InstagramContext =
       instagramId: string;
       // The token came from Unified login, so calls go to graph.facebook.com.
       unifiedLogin: boolean;
+      // A Facebook Page (Messenger) rather than an Instagram account. Calls go
+      // to graph.facebook.com with the Page access token.
+      facebookPage?: boolean;
     }
   | {
       provider: "ZERNIO";
@@ -19,7 +22,7 @@ export type InstagramContext =
 
 export type ProviderAccount = {
   provider: "META" | "ZERNIO";
-  metaLogin: "INSTAGRAM" | "UNIFIED";
+  metaLogin: "INSTAGRAM" | "UNIFIED" | "FACEBOOK_PAGE";
   workspaceId: string;
   zernioAccountId: string | null;
   instagramId: string;
@@ -43,7 +46,9 @@ export async function createInstagramContext(
       provider: "META",
       accessToken: decryptToken(account.accessToken),
       instagramId: account.instagramId,
-      unifiedLogin: account.metaLogin === "UNIFIED",
+      unifiedLogin:
+        account.metaLogin === "UNIFIED" || account.metaLogin === "FACEBOOK_PAGE",
+      facebookPage: account.metaLogin === "FACEBOOK_PAGE",
     };
   if (!account.zernioAccountId)
     throw new Error("Zernio account is not connected");
