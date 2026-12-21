@@ -80,6 +80,26 @@ describe("Facebook Page feed comments", () => {
       { instagramAccountId: PAGE_ID, userId: "4444", payload: "reveal:abc", mid: "m2" },
     ]);
   });
+
+  it("reads button taps delivered under standby, but not standby DMs", () => {
+    const payload = {
+      object: "instagram",
+      entry: [
+        {
+          id: "1784",
+          time: 1,
+          standby: [
+            { sender: { id: "5555" }, recipient: { id: "1784" }, message: { mid: "m3", text: "skill" } },
+            { sender: { id: "5555" }, recipient: { id: "1784" }, postback: { mid: "m4", payload: "reveal:xyz" } },
+          ],
+        },
+      ],
+    };
+    expect(parseMessageEvents(payload)).toHaveLength(0);
+    expect(parsePostbackEvents(payload)).toEqual([
+      { instagramAccountId: "1784", userId: "5555", payload: "reveal:xyz", mid: "m4" },
+    ]);
+  });
 });
 
 describe("Messenger calls for a Facebook Page", () => {
