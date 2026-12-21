@@ -79,7 +79,13 @@ interface WebhookEntry {
       parent_id?: string;
     };
   }>;
-  messaging?: Array<{
+  messaging?: WebhookMessaging[];
+  // Events for conversations another app or the Page Inbox controls (for an
+  // Instagram account linked to a Page with Inbox access on). Same shape.
+  standby?: WebhookMessaging[];
+}
+
+type WebhookMessaging = {
     sender?: { id?: string };
     recipient?: { id?: string };
     postback?: { mid?: string; title?: string; payload?: string };
@@ -92,8 +98,7 @@ interface WebhookEntry {
       is_unsupported?: boolean;
       attachments?: Array<{ type?: string }>;
     };
-  }>;
-}
+};
 
 export interface WebhookMessageEvent {
   instagramAccountId: string;
@@ -231,7 +236,9 @@ export function parsePostbackEvents(
   if (!isMessagingObject(payload.object)) return events;
 
   for (const entry of payload.entry ?? []) {
-    for (const messaging of entry.messaging ?? []) {
+    // A tap on our own button is ours to answer even when the conversation is
+    // routed elsewhere, in which case Meta delivers it under `standby`.
+    for (const messaging of [...(entry.messaging ?? []), ...(entry.standby ?? [])]) {
       const postbackPayload = messaging.postback?.payload;
       const userId = messaging.sender?.id;
       const accountId = entry.id ?? messaging.recipient?.id;
